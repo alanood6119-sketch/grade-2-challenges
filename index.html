@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 2B Challenges</title>
+<meta name="claude:search" content="Thinking questions and short picture quiz games for Grade 2 English, Team Together 2B units 5 to 8: animals, food, weather and home. Children scan a code, read or listen, then answer in their notebooks or play.">
+<style>
+:root{--bg:#eaf6ff;--card:#fff;--ink:#14324a;--a:#c20078;--line:#0083cf;--ok:#c9efc4;--no:#ffd6d6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2231;--card:#18344a;--ink:#eef7ff;--a:#ff79c2;--ok:#245c2a;--no:#6b2b33;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f2231;--card:#18344a;--ink:#eef7ff;--a:#ff79c2;--ok:#245c2a;--no:#6b2b33;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.2rem/1.55 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:1rem}
+h1{color:var(--a);font-size:1.5rem;line-height:1.2}
+.box{background:var(--card);border:4px solid var(--line);border-radius:20px;padding:1rem}
+.pic{font-size:3.2rem;text-align:center}
+button,a.b{display:block;box-sizing:border-box;width:100%;margin:.6rem 0;padding:.8rem;font:inherit;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;cursor:pointer}
+.ok{background:var(--ok)}.no{background:var(--no)}
+</style></head><body><main id="m"></main><script>
+const U={5:"See the animals!",6:"Do you like apples?",7:"It’s windy!",8:"Who’s at home?"};
+const Q={
+"u5-think":["🥚 ❓ 🐢 🦜","A baby animal is in an egg. The egg has got a shell. The baby has got four legs and no feathers. Is it a parrot or a tortoise? Why?","It’s a ___ because it’s got ___."],
+"u5-solve":["🔎 🐭 🐰 🐟","Salim can’t find his pet! It’s small. It’s got long ears, a short tail and white fur. Is it a mouse, a rabbit or a fish? Where can Salim look?","His pet is a ___. He can look ___."],
+"u6-think":["🍭 🍎 🥕","Sara eats sweets for breakfast, lunch and dinner. Is this good? Why? Choose two healthy foods for her.","It is / isn’t good because ___. She can eat ___ and ___."],
+"u6-solve":["🍞 🧀 🍖 🥛 💧","Your friend is hungry and thirsty. He doesn’t like meat or milk. You have got meat, bread, cheese, milk and water. What can you give him?","Here you are: ___, ___ and ___."],
+"u7-think":["🌪️ 🏠 🪟","There is a sandstorm. Khalid stays at home and closes the windows. Why? What can happen if a window is open?","He closes the windows because ___."],
+"u7-solve":["🌧️ 🥶 👕 🩳","It’s cold and rainy. Ali is wearing a T-shirt and shorts. He wants to go out. What can he do?","Ali, put on your ___ and your ___."],
+"u8-think":["⛺ 🕳️ ⛵","Which home do you like: a tent, a cave or a boat? Why? What room can’t you find in it?","I like the ___ because ___. It hasn’t got a ___."],
+"u8-solve":["🧹 🛏️ 🍽️","Guests are coming! The floor isn’t clean, the bed isn’t made and the table isn’t ready. You, your sister and your brother can help. Who does what?","I’m ___. My sister is ___. My brother is ___."]};
+// picture, question, right, wrong, wrong
+const G={
+5:[["🐢","What is it?","tortoise","parrot","snake"],["🐰","What is it?","rabbit","mouse","cat"],["🦜","It’s got…","feathers","a shell","fur"],["🐟🐟","What are these?","They’re fish.","It’s a fish.","They’re cats."],["🐦","Which word has got “ir”?","bird","fish","cat"]],
+6:[["🍌","What is it?","banana","apple","carrot"],["🧀","What is it?","cheese","bread","rice"],["🥛","Do you like…?","milk","juice","water"],["🍅 🙂","Choose the sentence.","I like tomatoes.","I don’t like tomatoes.","I like potatoes."],["🪑","Which word has got “air”?","chair","rice","egg"]],
+7:[["☀️","What’s the weather like?","It’s sunny.","It’s snowy.","It’s foggy."],["💨🌴","What’s the weather like?","It’s windy.","It’s rainy.","It’s hot."],["🧥","What is it?","coat","skirt","shoes"],["🥾","What are these?","boots","shorts","trousers"],["🌧️","Which word has got “ai”?","rain","sun","hot"]],
+8:[["🍳","Where do we cook?","kitchen","bedroom","garage"],["🚗","Where is the car?","in the garage","in the bathroom","in the hall"],["🛏️","What can you do?","make the bed","wash the car","lay the table"],["🌱💧","What is she doing?","watering the plants","cleaning the floor","tidying up"],["🏠","Which word has got “ou”?","house","garden","hall"]]};
+const m=document.getElementById("m");
+function el(t,x,c,p=m){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+/g,"…"));u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+ m.textContent="";const h=location.hash.slice(1),[,n,k]=h.match(/^u([5-8])-(think|solve|play)$/)||[];
+ if(!n){el("h1","Choose a challenge");for(const i in U){el("h2",`Unit ${i}: ${U[i]}`);for(const [s,l] of [["think","💡 Think"],["solve","🧩 Solve"],["play","🎮 Play"]])el("a",l,"b").href=`#u${i}-${s}`}return}
+ el("h1",`Unit ${n}: ${U[n]}`);
+ if(k==="play")return play(G[n],0,0);
+ const [p,q,a]=Q[h],b=el("div","","box");
+ el("div",p,"pic",b);el("p",(k==="think"?"💡 Think. ":"🧩 Solve the problem. ")+q,"",b);el("p","✏️ Write in your notebook:","",b);el("p",a,"",b);
+ el("button","🔊 Listen").onclick=()=>say(q)}
+function play(g,i,s){
+ m.querySelectorAll(":scope>:not(h1)").forEach(e=>e.remove());
+ if(i===g.length){el("div","⭐".repeat(s)||"💪","pic");el("p",`${s} out of ${g.length}. ${s>3?"Well done!":"Good try!"}`);el("button","Play again").onclick=()=>play(g,0,0);return}
+ const [p,q,...o]=g[i],right=o[0];let first=true;
+ el("p",`Question ${i+1} of ${g.length}`);el("div",p,"pic");el("p",q);
+ o.sort(()=>Math.random()-.5).forEach(t=>{const b=el("button",t);b.onclick=()=>{
+  if(t!==right){b.className="no";first=false;return}
+  b.className="ok";say(right);m.querySelectorAll("button").forEach(x=>x.disabled=true);
+  setTimeout(()=>{if(b.isConnected)play(g,i+1,s+first)},900)}})}
+addEventListener("hashchange",show);show();
+</script></body></html>
