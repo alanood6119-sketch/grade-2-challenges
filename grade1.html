@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 1B Challenges</title>
+<meta name="claude:search" content="Thinking questions and short picture quiz games for Grade 1 English, Team Together 1B units 5 to 8: body, clothes, zoo animals and food. Children scan a code, read or listen, then answer in their notebooks or play.">
+<style>
+:root{--bg:#eaf6ff;--card:#fff;--ink:#14324a;--a:#c20078;--line:#0083cf;--ok:#c9efc4;--no:#ffd6d6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2231;--card:#18344a;--ink:#eef7ff;--a:#ff79c2;--ok:#245c2a;--no:#6b2b33;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f2231;--card:#18344a;--ink:#eef7ff;--a:#ff79c2;--ok:#245c2a;--no:#6b2b33;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.2rem/1.55 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:1rem}
+h1{color:var(--a);font-size:1.5rem;line-height:1.2}
+.box{background:var(--card);border:4px solid var(--line);border-radius:20px;padding:1rem}
+.pic{font-size:3.2rem;text-align:center}
+button,a.b{display:block;box-sizing:border-box;width:100%;margin:.6rem 0;padding:.8rem;font:inherit;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;cursor:pointer}
+.ok{background:var(--ok)}.no{background:var(--no)}
+</style></head><body><main id="m"></main><script>
+const U={5:"My body",6:"My blue jacket",7:"They’re tigers",8:"I like cakes"};
+const Q={
+"u5-think":["🎪 👦👦","Look! He’s got two heads! Is it real? Why?","Yes / No."],
+"u5-solve":["🖐️ ⚽ 🦶","Ali wants to kick a ball. What does he need: hands or legs?","He needs ___."],
+"u6-think":["🎭 ⏰","The school show is at 9 o’clock. Why is it good to be on time? Draw a happy face or a sad face.","Draw 🙂 or ☹️."],
+"u6-solve":["🧥 ❓ 🛏️","Oh no! Where’s my jacket? Draw a place to look.","It’s on the ___."],
+"u7-think":["🦁 🍌 ✋","At the zoo, is it good to touch the snake? Why?","Yes / No."],
+"u7-solve":["🐸 🦎 🕷️","It has got eight legs. It is small. What is it? Draw it.","It’s a ___."],
+"u8-think":["🍰 🍬 🍎","Which is better for you: sweets or apples? Why?","I choose ___."],
+"u8-solve":["🎉 🍋 🥕","Your friend doesn’t like lemonade or cakes. Draw a food plate and a drink for your friend.","I’ve got ___ and ___."]};
+// picture, question, right, wrong, wrong
+const G={
+5:[["🦵","What is it?","leg","arm","head"],["✋","What is it?","hand","foot","hair"],["🦶","What is it?","foot","face","hand"],["💇","What is it?","hair","body","legs"],["👸","Which word starts with “qu”?","queen","egg","yo-yo"]],
+6:[["🧦","What are these?","socks","sandals","hats"],["👗","What is it?","dress","skirt","jacket"],["👕","What is it?","T-shirt","dishdasha","sandals"],["👒","What is it?","hat","socks","dress"],["🦓","Which word starts with “z”?","zebra","window","box"]],
+7:[["🐯🐯","What are these?","They’re tigers.","They’re zebras.","They’re hippos."],["🐵","What is it?","monkey","lizard","spider"],["🐍","What is it?","snake","frog","tiger"],["🦓","What is it?","zebra","hippo","monkey"],["🐸","Which word starts with “fr”?","frog","snake","hippo"]],
+8:[["🍎","What are these?","apples","lemons","grapes"],["🥕","What are these?","carrots","cakes","sweets"],["🧃","What is it?","juice","cake","apple"],["🍰 🙂","Choose the sentence.","I like cakes.","I don’t like cakes.","I like carrots."],["🍇","Which word starts with “gr”?","grapes","lemons","juice"]]};
+const m=document.getElementById("m");
+function el(t,x,c,p=m){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+/g,"…"));u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+ m.textContent="";const h=location.hash.slice(1),[,n,k]=h.match(/^u([5-8])-(think|solve|play)$/)||[];
+ if(!n){el("h1","Choose a challenge");for(const i in U){el("h2",`Unit ${i}: ${U[i]}`);for(const [s,l] of [["think","💡 Think"],["solve","🧩 Solve"],["play","🎮 Play"]])el("a",l,"b").href=`#u${i}-${s}`}return}
+ el("h1",`Unit ${n}: ${U[n]}`);
+ if(k==="play")return play(G[n],0,0);
+ const [p,q,a]=Q[h],b=el("div","","box");
+ el("div",p,"pic",b);el("p",(k==="think"?"💡 Think. ":"🧩 Solve the problem. ")+q,"",b);el("p","✏️ Write in your notebook:","",b);el("p",a,"",b);
+ el("button","🔊 Listen").onclick=()=>say(q)}
+function play(g,i,s){
+ m.querySelectorAll(":scope>:not(h1)").forEach(e=>e.remove());
+ if(i===g.length){el("div","⭐".repeat(s)||"💪","pic");el("p",`${s} out of ${g.length}. ${s>3?"Well done!":"Good try!"}`);el("button","Play again").onclick=()=>play(g,0,0);return}
+ const [p,q,...o]=g[i],right=o[0];let first=true;
+ el("p",`Question ${i+1} of ${g.length}`);el("div",p,"pic");el("p",q);
+ o.sort(()=>Math.random()-.5).forEach(t=>{const b=el("button",t);b.onclick=()=>{
+  if(t!==right){b.className="no";first=false;return}
+  b.className="ok";say(right);m.querySelectorAll("button").forEach(x=>x.disabled=true);
+  setTimeout(()=>{if(b.isConnected)play(g,i+1,s+first)},900)}})}
+addEventListener("hashchange",show);show();
+</script></body></html>
