@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 3B Mission Hub</title>
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1b1145,#0b3b60) fixed;color:#fff;font:1.1rem/1.55 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-size:2rem;line-height:1.15;margin:.5rem 0}h2{margin:0 0 .5rem}
+.card{border-radius:24px;padding:1rem;margin:1rem 0;background:#ffffff17;border-left:10px solid var(--c,#38e1c6)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.pic{font-size:3rem;text-align:center}
+button,a.b{display:block;box-sizing:border-box;width:100%;margin:.5rem 0;padding:.8rem;border:0;border-radius:99px;background:#fff;color:#1b1145;font:bold 1rem inherit;text-align:center;text-decoration:none;cursor:pointer}
+.ok{background:#7dffa8}.no{background:#ff9aa8}
+progress{width:100%;height:12px;accent-color:#ffd54a}
+</style></head><body><main id="m"></main><script>
+const U={5:["Fun on the farm","#ff5fa2"],6:["Out in the forest","#38e1c6"],7:["Look at the stars","#ffb03a"],8:["Animals are fun!","#b48cff"]};
+const Q={
+"u5-think":["🚜 🐄 🐔","What would happen if there were no farms? Think of two things we would not have.","We wouldn’t have ___ and ___."],
+"u5-solve":["🐐 🚪 🥕","The goats are running and the gate is open! They are near the vegetables. What should you do first? Then what?","First, ___. Then, ___."],
+"u6-think":["⛺ 🔦","You can take only three things camping: a torch, a tent, a sleeping bag, sunscreen or toothpaste. Which three? Why?","I’d take ___, ___ and ___ because ___."],
+"u6-solve":["🗺️ 🌲 ❓","Your group is lost in the forest and the map is wet. How can you get back safely?","We can ___. We mustn’t ___."],
+"u7-think":["🏠 🛖","Would you like to live in a cabin or in a house in town? Give two reasons.","I’d like to live in a ___ because there is ___ and there are ___."],
+"u7-solve":["🛏️ 📚 🛋️","Your room is small. You have a bed, a wardrobe, a bookcase and an armchair. Where will you put them? Draw your plan.","The ___ is next to the ___. The ___ is opposite the ___."],
+"u8-think":["🐢 🐆 🦌","Why is it important to protect wild animals in Oman? How can children help?","We should protect them because ___. I can ___."],
+"u8-solve":["🦒 🍃 🥤","A giraffe at the zoo is hungry and visitors are giving it burgers. What is the problem? What can you do?","The problem is ___. We can ___."]};
+// question, right, wrong, wrong
+const G={
+5:[["___ he feeding the ducks?","Is","Are","Do"],["Are they milking the cows? Yes, they ___.","are","is","do"],["They ___ sweeping the barn. (not)","aren’t","isn’t","don’t"],["Which animal gives us eggs?","hen","goat","donkey"],["The girl is ___ the horse. 🐎","brushing","brush","brushes"],["Which word starts with “tr”?","truck","press","prize"]],
+6:[["___ you got a torch?","Have","Has","Are"],["She ___ got a tent.","hasn’t","haven’t","isn’t"],["The opposite of “dirty”","clean","old","wet"],["The opposite of “hard”","soft","dry","plain"],["You use it in the dark 🔦","torch","shampoo","compass"],["This book is ___. (my book)","mine","my","me"]],
+7:[["There ___ two armchairs.","are","is","be"],["There ___ any books behind the desk.","aren’t","isn’t","not"],["We keep food cold in a ___.","fridge","cooker","wardrobe"],["We keep clothes in a ___.","wardrobe","mirror","sofa"],["The chair is ___ the two beds. 🛏️🪑🛏️","between","behind","opposite"],["Which word starts with “sn”?","snail","smile","star"]],
+8:[["Can penguins fly? No, they ___.","can’t","don’t","aren’t"],["___ there any mangoes?","Are","Is","Can"],["___ there a kiwi?","Is","Are","Does"],["It has a very long neck 🌿","giraffe","bear","crocodile"],["Would you like a burger? No, thanks. I’m not ___.","hungry","thirsty","angry"],["Which word ends with “ng”?","ring","pink","drink"]]};
+const m=document.getElementById("m");let timer;
+function el(t,x,c,p=m){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e}
+function show(){clearInterval(timer);m.textContent="";const h=location.hash.slice(1),[,n,k]=h.match(/^u([5-8])-(think|solve|play)$/)||[];
+if(!n){el("h1","🚀 Grade 3 Mission Hub");for(const i in U){const c=el("div","","card");c.style.setProperty("--c",U[i][1]);el("h2",`Unit ${i}: ${U[i][0]}`,"",c);const r=el("div","","row",c);for(const [s,l] of [["think","💡 Think"],["solve","🧩 Solve"],["play","⚡ Play"]])el("a",l,"b",r).href=`#u${i}-${s}`}return}
+el("h1",`Unit ${n}: ${U[n][0]}`);
+if(k==="play")return game(n);
+const [p,q,a]=Q[h],c=el("div","","card");c.style.setProperty("--c",U[n][1]);
+el("div",p,"pic",c);el("h2",k==="think"?"💡 Big thinker":"🧩 Problem solver","",c);el("p",q,"",c);el("p","✏️ Answer in your notebook.","",c);
+const t=el("p","","",c);el("button","Need help?","",c).onclick=()=>t.textContent=a;
+el("button","🔊 Listen","",c).onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}}
+function game(n){let i=0,score=0,streak=0;const g=[...G[n]].sort(()=>Math.random()-.5);next();
+function next(){clearInterval(timer);m.querySelectorAll(":scope>:not(h1)").forEach(e=>e.remove());
+if(i===g.length){el("div",score>=60?"🏆":"💪","pic");el("h2",`${score} points`);el("button","Play again").onclick=()=>show();return}
+const [q,...o]=g[i],right=o[0];let left=20;
+el("p",`${i+1}/${g.length}   ⭐ ${score}   🔥 ${streak}`);const bar=el("progress","");bar.max=20;bar.value=20;
+const c=el("div","","card");c.style.setProperty("--c",U[n][1]);el("h2",q,"",c);
+const all=o.sort(()=>Math.random()-.5).map(t=>{const b=el("button",t,"",c);b.onclick=()=>done(b);return b});
+function done(b){clearInterval(timer);const win=b&&b.textContent===right;streak=win?streak+1:0;if(win)score+=10+(streak>2?5:0);
+all.forEach(x=>{x.disabled=true;if(x.textContent===right)x.className="ok"});if(b&&!win)b.className="no";i++;
+setTimeout(()=>{if(c.isConnected)next()},1300)}
+timer=setInterval(()=>{bar.value=--left;if(!left)done()},1000)}}
+addEventListener("hashchange",show);show();
+</script></body></html>
